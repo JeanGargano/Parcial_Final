@@ -1,17 +1,31 @@
-# MINIWEBAPP - Parcial Final Servicios Telematicos
+# Resumen del Parcial – Servicios Telemáticos en la Nube
+    En este parcial se desarrolló el proceso completo de despliegue, aseguramiento y    monitoreo de una aplicación web siguiendo prácticas DevOps modernas. El trabajo incluyó:
 
-Aplicación web con Flask, MySQL y Nginx containerizada con Docker, lista para despliegue en AWS EC2.
+# 1. Contenerización y despliegue local con Docker
+    Se clonó la MiniWebApp y se configuró un servidor web (Apache/Nginx) con HTTPS y redirección automática desde HTTP. Se creó un Dockerfile y un docker-compose.yml para ejecutar la aplicación de forma orquestada y segura en un entorno local.
 
-## Tecnologías
+# 2. Despliegue en AWS EC2
+    Se levantó una instancia EC2, se configuraron reglas de seguridad para tráfico HTTP/HTTPS y se instaló Docker. La aplicación se desplegó mediante Docker Compose y se comprobó su acceso remoto mediante la IP pública.
 
-- **Python 3.9** + Flask 3.1.0
-- **MySQL 8.0**
-- **Nginx** (Reverse Proxy)
-- **Docker & Docker Compose**
-- **Gunicorn** (Servidor WSGI)
+# 3. Monitoreo con Prometheus y Node Exporter
+    Se instaló Prometheus y se configuró el archivo prometheus.yml para recolectar métricas del sistema y del Node Exporter (CPU, memoria, disco). Además, se documentaron tres métricas clave y se configuraron alertas básicas, como uso de CPU superior al 80%.
 
+# 4. Visualización con Grafana
+    Se instaló Grafana y se integró con Prometheus como fuente de datos. Se creó un dashboard con paneles de CPU, memoria y un gauge de espacio en disco. También se importó un dashboard desde la librería oficial de Grafana.
 
-## Ejecución Local
+# Tecnologías
+
+- **Python 3.9** - Lenguaje de programación
+- **Flask 3.1.0** - Framework web
+- **SQLAlchemy** - ORM para manejo de base de datos
+- **Gunicorn 23.0.0** - Servidor WSGI para producción
+- **MySQL 8.0** - Sistema de gestión de base de datos
+- **Nginx** - Reverse proxy y servidor web
+- **Docker** - Plataforma de contenedores
+- **Docker Compose** - Orquestación de contenedores
+- **AWS EC2** - Servidor en la nube
+
+# Ejecución Local
 
 ```bash
 # Clonar repositorio
@@ -24,52 +38,38 @@ docker-compose up -d
 
 ```
 
-## Despliegue en AWS EC2
-
-### 1. Crear instancia EC2
-- **AMI**: Ubuntu Server 22.04 LTS
-- **Tipo**: t2.micro
-- **Security Group**: Abrir puertos 22 (SSH), 80 (HTTP), 443 (HTTPS)
-
-### 2. Conectar por SSH
-```bash
-chmod 400 tu-clave.pem
-ssh -i tu-clave.pem ubuntu@TU-IP-PUBLICA
-```
-
-### 3. Instalar Docker
-```bash
-# Actualizar sistema
-sudo apt update && sudo apt upgrade -y
-
-# Instalar Docker
-curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh
-sudo usermod -aG docker ubuntu
-newgrp docker
-
-# Instalar Docker Compose
-sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-sudo chmod +x /usr/local/bin/docker-compose
-```
-
-### 4. Transferir proyecto
-```bash
-# Opción 1: Con SCP (desde tu máquina local)
-scp -i tu-clave.pem -r MINIWEBAPP ubuntu@TU-IP-PUBLICA:~/
-
-# Opción 2: Con Git (en EC2)
-git clone https://github.com/tu-usuario/MINIWEBAPP.git
-```
-
-### 5. Ejecutar aplicación
-```bash
-cd MINIWEBAPP
-docker-compose up --build -d
-```
+# Estructura del Proyecto
+MINIWEBAPP/
+├── docker-compose.yml           # Orquestación de servicios
+├── README.md                    # Documentación
+├── .gitignore                   # Archivos ignorados por Git
+│
+├── webapp/                      # Aplicación Flask
+│   ├── Dockerfile              # Imagen de la aplicación
+│   ├── requirements.txt        # Dependencias Python
+│   ├── run.py                  # Punto de entrada
+│   ├── config.py               # Configuración de la app
+│   │
+│   ├── users/                  # Módulo de usuarios
+│   │   ├── controllers/
+│   │   │   └── user_controller.py
+│   │   └── models/
+│   │       ├── db.py
+│   │       └── user_model.py
+│   │
+│   ├── utils/                  # Utilidades
+│   └── web/                    # Templates y estáticos
+│
+├── mysql/                       # Base de datos
+│   ├── Dockerfile              # Imagen de MySQL
+│   └── init.sql                # Script de inicialización
+│
+└── nginx/                       # Servidor web
+    ├── Dockerfile              # Imagen de Nginx
+    └── nginx.conf              # Configuración del proxy
 
 
-## API Endpoints
+# API Endpoints
 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
@@ -79,15 +79,16 @@ docker-compose up --build -d
 | DELETE | `/api/users/<id>` | Eliminar usuario |
 
 
-## Puertos
+# Puertos
 
 - **80**: HTTP (Nginx)
 - **443**: HTTPS (Nginx)
 - **3306**: MySQL
 - **5000**: Flask (interno)
 
-## Urls Importantes
+# Urls Importantes
 - Aplicación: https://192.168.50.3
+- Instancia en AWS: https://54.197.30.184
 - Prometheus: http://192.168.50.3:9090
 - Grafana: http://192.168.50.3:3000
 - Métricas aplicación: http://192.68.50.3/metrics
