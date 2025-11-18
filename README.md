@@ -86,6 +86,17 @@ MINIWEBAPP/
 - **3306**: MySQL
 - **5000**: Flask (interno)
 
+
+# Preguntas
+  -  ¿Qué aprendió al integrar Docker, AWS y Prometheus?
+     Aprendí a desplegar servicios de forma consistente con Docker, ejecutarlos en AWS y monitorearlos en tiempo real con Prometheus y Grafana para entender su rendimiento.
+
+  -  ¿Qué fue lo más desafiante y cómo lo resolvería en un entorno real?
+     Lo más desafiante fue la configuración y comunicación entre los servicios. En un entorno real usaría automatización (IaC), mejores prácticas de redes y despliegues escalables para evitar fallos.
+
+  -  ¿Qué beneficio aporta la observabilidad en el ciclo DevOps?
+     La observabilidad permite detectar problemas antes de que afecten al usuario, mejorar el uso de recursos y tomar decisiones rápidas basadas en métricas reales.
+
 # Urls Importantes
 - Aplicación: https://192.168.50.3
 - Instancia en AWS: https://54.197.30.184
